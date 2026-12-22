@@ -275,3 +275,43 @@
 .synthetic-chart__level text { fill: var(--link, #c7b36f); }
 .synthetic-chart__crosshair line { stroke: #b8b8b8; }
 .synthetic-chart__annotation-list li { background: rgba(199, 179, 111, .10); border-color: rgba(199, 179, 111, .4); border-radius: 0; }
+
+/* Keep the interactive chart usable with one hand on narrow screens. */
+@media (max-width: 560px) {
+  .synthetic-chart__header, .synthetic-chart__toolbar, .synthetic-chart__levels {
+    gap: .65rem;
+    padding: .8rem;
+  }
+  .synthetic-chart__header h3 { font-size: 1rem; }
+  .synthetic-chart__window { line-height: 1.35; }
+  .synthetic-chart__toolbar, .synthetic-chart__levels { align-items: stretch; }
+  .synthetic-chart__control-group {
+    display: grid;
+    gap: .45rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .synthetic-chart__speed { align-items: center; justify-content: space-between; width: 100%; }
+  .synthetic-chart__level-form { align-items: stretch; width: 100%; }
+  .synthetic-chart__level-form label { flex: 1 1 100%; }
+  .synthetic-chart__level-form input { max-width: none; width: 100%; }
+  .synthetic-chart button, .synthetic-chart select, .synthetic-chart input {
+    font-size: .86rem;
+    min-height: 44px;
+    width: 100%;
+  }
+  .synthetic-chart__readout { gap: .55rem .4rem; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .75rem .8rem; }
+  .synthetic-chart__readout dt { font-size: .7rem; }
+  .synthetic-chart__readout dd { font-size: .8rem; }
+  .synthetic-chart__canvas-wrap { overflow-x: auto; padding: 0; -webkit-overflow-scrolling: touch; }
+  .synthetic-chart__canvas { min-height: 215px; touch-action: pan-y; }
+  .synthetic-chart__annotation-list { gap: .45rem; }
+  .synthetic-chart__annotation-list li { min-height: 36px; padding: .22rem .3rem .22rem .5rem; }
+  .synthetic-chart__annotation-list button { min-height: 32px; width: auto; }
+  .synthetic-chart__hint { line-height: 1.45; padding: .7rem .8rem .85rem; }
+}
+
+@media (max-width: 360px) {
+  .synthetic-chart__control-group { grid-template-columns: 1fr; }
+  .synthetic-chart__readout { grid-template-columns: 1fr; }
+}

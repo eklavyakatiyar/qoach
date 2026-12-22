@@ -510,6 +510,110 @@ html[data-theme="dark"] .theme-toggle i b { left: 19px; }
   .skill-progress button small { grid-column: 3; }
 }
 
+/* Phone-first refinements. The editorial desktop column remains untouched;
+   these rules give small screens deliberate breathing room and reliable touch
+   targets instead of simply shrinking the desktop composition. */
+@media (max-width: 480px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .app-shell, .workspace { min-width: 0; width: 100%; }
+  img, svg { max-width: 100%; }
+
+  .nav-rail {
+    padding: calc(1.35rem + env(safe-area-inset-top)) .75rem 0;
+  }
+  .wordmark, .app-shell--compact-nav .wordmark { margin-bottom: .85rem; }
+  .wordmark b { font-size: 1.7rem; }
+  .wordmark small { font-size: .66rem; margin-top: .36rem; }
+  .theme-toggle {
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    right: .4rem;
+    top: calc(.5rem + env(safe-area-inset-top));
+    width: 44px;
+  }
+  .theme-toggle > span { font-size: .82rem; }
+  .theme-toggle i { height: 15px; width: 29px; }
+  .theme-toggle i b { height: 11px; top: 2px; width: 11px; }
+  html[data-theme="dark"] .theme-toggle i b { left: 16px; }
+
+  .nav-rail nav {
+    display: grid;
+    gap: .12rem .25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: .38rem 0;
+  }
+  .nav-item, .app-shell--compact-nav .nav-item {
+    align-items: center;
+    display: flex;
+    font-size: .79rem;
+    justify-content: center;
+    line-height: 1.15;
+    min-height: 44px;
+    padding: .25rem .12rem;
+    width: 100%;
+  }
+
+  .topbar { padding: 0 .9rem; }
+  .storage-banner { align-items: flex-start; flex-direction: column; margin-left: .9rem; margin-right: .9rem; }
+  .storage-banner button { min-height: 40px; }
+  .today-page, .learn-page, .practice-page, .journal-page, .sources-page, .progress-page, .reader-page {
+    padding: 2rem .9rem calc(2.5rem + env(safe-area-inset-bottom));
+  }
+  .today-intro h1, .today-returning h1, .learn-hero h1, .practice-header h1, .journal-head h1, .sources-hero h1, .progress-head h1 {
+    font-size: clamp(1.92rem, 9vw, 2.25rem);
+    line-height: 1.07;
+  }
+  .today-intro p:not(.eyebrow), .today-returning p:not(.eyebrow), .learn-hero p:not(.eyebrow), .practice-header p:not(.eyebrow), .journal-head p:not(.eyebrow), .sources-hero p:not(.eyebrow), .progress-head p:not(.eyebrow) { font-size: .97rem; }
+  .today-intro__path { align-items: flex-start; flex-direction: column; gap: .18rem; }
+  .today-intro__path i { display: none; }
+  .today-stats, .progress-counts { column-gap: .8rem; row-gap: .55rem; }
+
+  button, .button-secondary { min-height: 44px; }
+  input, select, textarea { font-size: 16px; }
+  .button-primary, .button-secondary { justify-content: center; }
+  .learn-hero > label, .practice-header > label { max-width: none; width: 100%; }
+  .learn-hero input, .practice-header input { display: block; margin-top: .35rem; width: 100%; }
+
+  .today-next > div, .today-cards article, .lesson-card, .source-list article, .settings-grid article, .journal-list article { padding: 1.1rem 0; }
+  .quick-practice, .capstone-card, .import-panel, .journal-composer, .skill-progress, .review-panel, .saved-traces { padding: 1.1rem 0; }
+  .quick-practice > div:last-child, .import-panel__actions, .button-row { align-items: stretch; flex-direction: column; }
+  .quick-practice > div:last-child > button, .import-panel__actions > button, .import-panel__actions > .button-secondary, .button-row > button, .button-row > .button-secondary { width: 100%; }
+
+  .module-section { margin-top: 1.6rem; }
+  .module-section__head { align-items: flex-start; flex-direction: column; gap: .25rem; }
+  .lesson-card h3 { font-size: 1.08rem; }
+  .lesson-card footer { align-items: flex-start; flex-direction: column; gap: .2rem; }
+
+  .practice-list {
+    display: grid;
+    gap: .1rem .65rem;
+    grid-template-columns: 1fr;
+    margin-bottom: 1.35rem;
+  }
+  .practice-list button { align-items: center; display: flex; min-height: 44px; padding: .22rem 0; text-align: left; width: 100%; }
+  .practice-main__head > button { width: 100%; }
+  .mapping-grid { grid-template-columns: 1fr; }
+  .csv-preview { margin-left: 0; margin-right: 0; }
+
+  .journal-filters, .source-filters { display: grid; grid-template-columns: 1fr; width: 100%; }
+  .journal-filters label, .source-filters label { min-width: 0; width: 100%; }
+  .journal-filters input, .journal-filters select, .source-filters input, .source-filters select, .composer-grid input, .composer-grid select, .journal-composer textarea { display: block; margin-top: .3rem; width: 100%; }
+  .journal-list article > header > div:last-child { display: grid; gap: .35rem; grid-template-columns: 1fr; width: 100%; }
+  .journal-list article > header > div:last-child button { width: 100%; }
+  .source-list footer > div { display: grid; gap: .35rem; grid-template-columns: 1fr; width: 100%; }
+  .source-list footer button { width: 100%; }
+
+  .skill-progress button { align-items: start; min-height: 54px; padding: .68rem 0; }
+  .review-panel li { gap: .4rem; }
+  .saved-traces summary { gap: .25rem; }
+}
+
+@media (pointer: coarse) {
+  .text-button { min-height: 40px; }
+  .lesson-card, .nav-item, .practice-list button { touch-action: manipulation; }
+}
+
 @media print {
   .theme-toggle { display: none !important; }
   .nav-rail { padding: 0; }

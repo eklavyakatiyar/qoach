@@ -1,0 +1,61 @@
+.install-qoach {
+  left: max(1.25rem, calc((100vw - 730px) / 2));
+  position: absolute;
+  top: 1.85rem;
+  z-index: 3;
+}
+
+.install-qoach__trigger {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--teal);
+  display: inline-flex;
+  font-size: .76rem;
+  gap: .2rem;
+  min-height: 32px;
+  padding: .28rem .45rem;
+}
+
+.install-qoach__trigger:hover:not(:disabled) {
+  border-color: var(--teal);
+  color: var(--text);
+}
+
+.install-qoach__help {
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  color: var(--text-soft);
+  font-size: .82rem;
+  line-height: 1.45;
+  margin-top: .45rem;
+  max-width: 236px;
+  padding: .75rem;
+  position: absolute;
+  width: max-content;
+}
+
+.install-qoach__help p { margin: 0 0 .45rem; }
+.install-qoach__help strong { color: var(--text); }
+.install-qoach__help em { color: var(--teal); font-style: normal; }
+.install-qoach__close { font-size: .76rem; min-height: 30px; }
+
+@media (max-width: 480px) {
+  .install-qoach {
+    left: .5rem;
+    top: calc(.5rem + env(safe-area-inset-top));
+  }
+  .install-qoach__trigger {
+    justify-content: center;
+    min-height: 44px;
+    padding: .35rem .48rem;
+  }
+  .install-qoach__help {
+    font-size: .87rem;
+    left: 0;
+    max-width: min(290px, calc(100vw - 1rem));
+    width: 290px;
+  }
+  .install-qoach__close { min-height: 40px; }
+}

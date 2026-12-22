@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Qoach</title>
+  <desc id="desc">A warm gold Q on a charcoal square</desc>
+  <rect width="512" height="512" rx="96" fill="#202020"/>
+  <circle cx="246" cy="244" r="126" fill="none" stroke="#d5c477" stroke-width="44"/>
+  <path d="M330 332 414 416" fill="none" stroke="#d5c477" stroke-linecap="round" stroke-width="44"/>
+</svg>

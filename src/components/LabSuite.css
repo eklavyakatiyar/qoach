@@ -259,3 +259,70 @@
 .classification-list label { border-bottom-color: var(--lab-rule); }
 .gain { color: var(--gain, #82bf9b) !important; }
 .loss { color: var(--loss, #e3847c) !important; }
+
+/* Phone-first tool ergonomics.  The lab remains information-dense, but each
+   action and field now has room for a thumb and wide data stays scrollable. */
+@media (max-width: 560px) {
+  .lab-frame { margin: 1rem 0; }
+  .lab-frame__header, .lab-frame__footer { gap: .75rem; padding: .9rem 0; }
+  .lab-frame__header h2 { font-size: 1.08rem; }
+  .lab-frame__guide { font-size: .9rem; padding: .78rem; }
+  .lab-question { font-size: 1rem; line-height: 1.45; }
+
+  .mode-toggle, .spec-switch, .button-row, .order-book__actions { gap: .5rem; }
+  .mode-toggle button, .spec-switch button, .button-row button,
+  .lab-frame__footer button, .order-book__actions button {
+    align-items: center;
+    display: inline-flex;
+    flex: 1 1 calc(50% - .25rem);
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .prediction-grid { display: grid; gap: .45rem; grid-template-columns: 1fr; }
+  .prediction-grid label { align-items: center; display: flex; min-height: 44px; padding: .62rem .7rem; }
+
+  .control-row, .hedge-controls { align-items: stretch; flex-direction: column; gap: .65rem; }
+  .control-row label, .hedge-controls label { width: 100%; }
+  .control-row input, .control-row select, .hedge-controls input,
+  .classification-list select, .wide-field textarea, .replay-plan textarea {
+    font-size: 16px;
+    min-height: 44px;
+    width: 100%;
+  }
+  .control-row input { max-width: none; }
+
+  .order-book { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .order-book__heading, .order-book__row { min-width: 270px; }
+  .order-book__actions { min-width: 270px; }
+
+  .depth-table, .data-table, .table-alternative {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .data-table { white-space: nowrap; }
+  .data-table th, .data-table td { padding: .62rem; }
+  .table-alternative table { min-width: 440px; }
+
+  .result-grid { gap: .45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-grid > div { padding: .7rem; }
+  .status-card { align-items: flex-start; flex-direction: column; gap: .28rem; }
+  .spec-card { grid-template-columns: 1fr; }
+  .role-grid { gap: .65rem; }
+  .classification-list label { gap: .45rem; padding-bottom: .7rem; }
+  .classification-list select { max-width: none; }
+
+  .timeline li { align-items: flex-start; gap: .6rem; }
+  .timeline li span { flex: 0 0 25px; margin-top: .1rem; }
+  .curve-sketch, .payoff-chart { overflow-x: auto; padding: .6rem; }
+  .curve-sketch span, .payoff-chart__bar { min-width: 28px; }
+  .roll-visual { padding: .75rem; }
+}
+
+@media (max-width: 360px) {
+  .mode-toggle button, .spec-switch button, .button-row button,
+  .lab-frame__footer button, .order-book__actions button { flex-basis: 100%; }
+  .result-grid { grid-template-columns: 1fr; }
+}

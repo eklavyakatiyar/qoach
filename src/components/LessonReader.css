@@ -178,3 +178,44 @@
 .lesson-reader__local,
 .lesson-reader__rubric { background: var(--lesson-paper-alt); border-radius: 0; }
 .lesson-reader__assignment-details dt { color: var(--lesson-muted); }
+
+/* Reading and interaction rules for a narrow, touch-first lesson view. */
+@media (max-width: 560px) {
+  .lesson-reader { padding-bottom: 2.8rem; }
+  .lesson-reader h1 { font-size: clamp(1.9rem, 10vw, 2.25rem); line-height: 1.08; }
+  .lesson-reader h2 { font-size: 1.28rem; }
+  .lesson-reader h3 { font-size: 1.04rem; }
+  .lesson-reader__header { padding-bottom: 1.35rem; }
+  .lesson-reader__eyebrow { align-items: flex-start; flex-wrap: wrap; gap: .35rem .5rem; }
+  .lesson-reader__status { margin-left: 0; }
+  .lesson-reader__meta { gap: 0; margin-top: 1rem; }
+  .lesson-reader__meta div { padding: .68rem 0 .68rem .72rem; }
+  .lesson-reader__meta div:first-child { padding-top: 0; }
+  .lesson-reader section { padding: 1.65rem 0; }
+  .lesson-reader__prediction { margin-top: 1.25rem; padding-inline: 1rem !important; }
+  .lesson-reader__choices { grid-template-columns: 1fr; margin: 1rem 0; }
+  .lesson-reader__choices label { min-height: 44px; padding: .7rem; }
+  .lesson-reader__prediction-controls, .lesson-reader__check-actions,
+  .lesson-reader__assignment-actions { align-items: stretch; flex-direction: column; gap: .55rem; }
+  .lesson-reader__confidence { align-items: stretch; flex-direction: column; gap: .35rem; width: 100%; }
+  .lesson-reader select { font-size: 16px; min-height: 44px; width: 100%; }
+  .lesson-reader .button {
+    min-height: 44px;
+    padding: .65rem .85rem;
+    width: 100%;
+  }
+  .lesson-reader__worked, .lesson-reader__threshold,
+  .lesson-reader__safety, .lesson-reader__deliverable,
+  .lesson-reader__local, .lesson-reader__rubric { padding: .9rem; }
+  .lesson-reader__cautions { gap: .7rem; }
+  .lesson-reader__cautions p { padding: .85rem; }
+  .lesson-reader__check-item { margin: .8rem 0; padding: .85rem; }
+  .lesson-reader__check-item > label { align-items: flex-start; display: flex; gap: .5rem; min-height: 36px; }
+  .lesson-reader__check-item input { flex: 0 0 auto; margin: .2rem 0 0; }
+  .lesson-reader__assignment-details { margin: 1rem 0; }
+  .lesson-reader__assignment-details div { padding: .78rem; }
+  .lesson-reader__assignment-steps { padding-left: 1.2rem; }
+  .lesson-reader__footer { gap: 1rem; padding: 1.65rem 0; }
+  .lesson-reader__footer > div { padding-left: .75rem; }
+  .lesson-reader__sources a { font-size: .92rem; padding: .2rem 0; }
+}

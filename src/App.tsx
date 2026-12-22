@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { InstallQoach } from './components/InstallQoach'
 import LessonReader from './components/LessonReader'
 import { LabSuite } from './components/LabSuite'
 import { SyntheticChart } from './components/SyntheticChart'
@@ -90,6 +91,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#202020' : '#fbfbfa')
     try { window.localStorage.setItem('qoach-editorial-theme', theme) } catch { /* The visual preference is optional. */ }
   }, [theme])
 
@@ -200,6 +202,7 @@ function App() {
     <div className={`app-shell ${appState.settings.compactNav ? 'app-shell--compact-nav' : ''}`}>
       <aside className="nav-rail" aria-label="Qoach navigation">
         <button className="wordmark" type="button" onClick={() => setView('today')} aria-label="Qoach home"><span>Q</span><b>Qoach</b><small>Quant Coach · local study notebook</small></button>
+        <InstallQoach />
         <button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
           <span aria-hidden="true">☼</span><i aria-hidden="true"><b /></i><span aria-hidden="true">☾</span>
         </button>
