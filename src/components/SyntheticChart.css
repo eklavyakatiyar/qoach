@@ -233,3 +233,45 @@
 @media (prefers-reduced-motion: reduce) {
   .synthetic-chart * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Charts stay legible as tools, but inherit the same restrained dark reading
+   surface and warm-gold link language. */
+.synthetic-chart {
+  --chart-bg: var(--paper-alt, #292929);
+  --chart-grid: #555;
+  --chart-text: var(--ink, #ededed);
+  --chart-muted: var(--ink-muted, #a6a6a6);
+  --chart-up: var(--gain, #82bf9b);
+  --chart-down: var(--loss, #e3847c);
+  --chart-level: var(--link, #c7b36f);
+  background: var(--chart-bg);
+  border-color: var(--rule, #c8c8c8);
+  border-radius: 0;
+  color: var(--chart-text);
+}
+.synthetic-chart__header h3 { font-family: var(--sans, Arial, Helvetica, sans-serif); font-size: 1.05rem; }
+.synthetic-chart__eyebrow { color: var(--link, #c7b36f); font-family: Arial, sans-serif; font-weight: 500; }
+.synthetic-chart__toolbar,
+.synthetic-chart__levels,
+.synthetic-chart__hint { border-color: var(--rule, #c8c8c8); }
+.synthetic-chart button,
+.synthetic-chart select,
+.synthetic-chart input {
+  background: var(--paper, #202020);
+  border-color: var(--rule, #757575);
+  border-radius: 0;
+  color: var(--chart-text);
+}
+.synthetic-chart button:hover:not(:disabled) { border-color: var(--link, #c7b36f); color: var(--link, #c7b36f); }
+.synthetic-chart button:focus-visible,
+.synthetic-chart select:focus-visible,
+.synthetic-chart input:focus-visible,
+.synthetic-chart__canvas:focus-visible { outline-color: #967d26; }
+.synthetic-chart__background { fill: var(--paper, #202020); }
+.synthetic-chart__divider { stroke: var(--rule, #757575); }
+.synthetic-chart__axis-label,
+.synthetic-chart__time-label { fill: var(--chart-muted); }
+.synthetic-chart__bar--selected .synthetic-chart__body { stroke: #f1f1f1; }
+.synthetic-chart__level text { fill: var(--link, #c7b36f); }
+.synthetic-chart__crosshair line { stroke: #b8b8b8; }
+.synthetic-chart__annotation-list li { background: rgba(199, 179, 111, .10); border-color: rgba(199, 179, 111, .4); border-radius: 0; }

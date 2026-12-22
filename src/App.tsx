@@ -69,6 +69,9 @@ function App() {
   const loaded = useMemo(loadState, [])
   const [appState, setAppState] = useState<AppState>(loaded.state)
   const [view, setView] = useState<NavView>('today')
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try { return window.localStorage.getItem('qoach-editorial-theme') === 'light' ? 'light' : 'dark' } catch { return 'dark' }
+  })
   const [selectedLessonId, setSelectedLessonId] = useState<string | undefined>(loaded.state.lastLessonId)
   const [selectedPracticeId, setSelectedPracticeId] = useState<string>('02')
   const [storageMessage, setStorageMessage] = useState(loaded.warning ?? '')
@@ -84,6 +87,11 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.reducedMotion = appState.settings.reducedMotion ? 'true' : 'false'
   }, [appState.settings.reducedMotion])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try { window.localStorage.setItem('qoach-editorial-theme', theme) } catch { /* The visual preference is optional. */ }
+  }, [theme])
 
   const update = (mutate: (draft: AppState) => void) => {
     setAppState((current) => {
@@ -191,7 +199,10 @@ function App() {
   return (
     <div className={`app-shell ${appState.settings.compactNav ? 'app-shell--compact-nav' : ''}`}>
       <aside className="nav-rail" aria-label="Qoach navigation">
-        <button className="wordmark" type="button" onClick={() => setView('today')} aria-label="Qoach home"><span>Q</span><b>Qoach</b><small>Quant Coach</small></button>
+        <button className="wordmark" type="button" onClick={() => setView('today')} aria-label="Qoach home"><span>Q</span><b>Qoach</b><small>Quant Coach · local study notebook</small></button>
+        <button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+          <span aria-hidden="true">☼</span><i aria-hidden="true"><b /></i><span aria-hidden="true">☾</span>
+        </button>
         <nav>{navItems.map((item) => <button key={item.id} type="button" className={view === item.id ? 'nav-item is-active' : 'nav-item'} onClick={() => setView(item.id)}><span aria-hidden="true">{item.mark}</span><span>{item.label}</span></button>)}</nav>
         <div className="nav-rail__bottom"><span>Local-first</span><span>Simulation only</span><span>{masteredLessons}/24 mastered</span></div>
       </aside>
